@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.27
+jinja2>=3.1
+python-multipart>=0.0.9
+pydantic-settings>=2.2
+requests>=2.31
+feedparser>=6.0
+beautifulsoup4>=4.12
+apscheduler>=3.10
