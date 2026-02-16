@@ -9,7 +9,8 @@ Local job search aggregator (Health Informatics, Canada).
 ## Quick start
 ```bash
 ./run_setup_all.sh
-./setup/07_run_dev_server.sh
+./setup/init_db.sh
+./run_servers_all.sh
 ```
 
 Open:

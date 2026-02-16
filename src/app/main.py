@@ -12,12 +12,13 @@ from app.infrastructure.db.sqlite.schema import init_db
 from app.presentation.routes.home import router as home_router
 from app.presentation.routes.health import router as health_router
 from app.presentation.routes.sources import router as sources_router
+from app.presentation.routes.jobs import router as jobs_router
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = BASE_DIR / "presentation" / "templates"
 STATIC_DIR = BASE_DIR / "presentation" / "static"
 
-app = FastAPI(title="Local Job Aggregator", version="0.2.0")
+app = FastAPI(title="Local Job Aggregator", version="0.4.0")
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
@@ -35,3 +36,4 @@ def _startup_init_db() -> None:
 app.include_router(home_router)
 app.include_router(health_router)
 app.include_router(sources_router)
+app.include_router(jobs_router)

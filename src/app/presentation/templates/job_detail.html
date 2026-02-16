@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ job.title }}</h1>
+  <p><a href="/jobs">Back to jobs</a></p>
+
+  <section class="card">
+    <p><strong>Source:</strong> {{ job.source_name }}</p>
+    <p><strong>Organization:</strong> {{ job.organization }}</p>
+    <p><strong>Location:</strong> {{ job.location }}</p>
+    <p><strong>Status:</strong> {{ job.status }}</p>
+    <p><strong>Remote:</strong> {{ "Yes" if job.is_remote == 1 else "No" }}</p>
+    <p><strong>Hybrid:</strong> {{ "Yes" if job.is_hybrid == 1 else "No" }}</p>
+    <p><strong>Posting date:</strong> <span class="mono">{{ job.posting_date if job.posting_date else "-" }}</span></p>
+    <p><strong>First seen:</strong> <span class="mono">{{ job.first_seen_at }}</span></p>
+    <p><strong>Last seen:</strong> <span class="mono">{{ job.last_seen_at }}</span></p>
+    <p><strong>Apply URL:</strong> <a class="mono" href="{{ job.apply_url }}">{{ job.apply_url }}</a></p>
+    {% if job.external_id %}
+      <p><strong>External ID:</strong> <span class="mono">{{ job.external_id }}</span></p>
+    {% endif %}
+  </section>
+
+  <section class="card" style="margin-top:16px;">
+    <h2>Description</h2>
+    <div class="job-description">{{ job.description_text }}</div>
+  </section>
+{% endblock %}

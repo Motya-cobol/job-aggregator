@@ -31,6 +31,14 @@
                     {{ "Disable" if s.enabled == 1 else "Enable" }}
                   </button>
                 </form>
+                {% if s.enabled == 1 %}
+                  <form method="post" action="/sources/{{ s.id }}/run" style="display:inline;">
+                    <button type="submit" class="linkbtn">Run now</button>
+                  </form>
+                {% endif %}
+                <form method="post" action="/sources/{{ s.id }}/delete" style="display:inline;" onsubmit="return confirm('Delete this source and all its ingested jobs?');">
+                  <button type="submit" class="linkbtn">Delete</button>
+                </form>
               </td>
             </tr>
           {% endfor %}

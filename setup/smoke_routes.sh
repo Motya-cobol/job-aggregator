@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# setup/11_phase2_smoke_routes.sh
+# setup/smoke_routes.sh
+# Verify runtime imports and SQLite/FTS availability.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 if [ ! -d .venv ]; then
-  echo "ERROR: .venv not found." >&2
+  echo "ERROR: .venv not found. Run ./run_setup_all.sh first." >&2
   exit 1
 fi
 
@@ -27,4 +28,4 @@ except Exception as e:
 PY
 
 python -c "from app.main import app; print('App OK:', app.title, app.version)"
-echo "Phase 2 smoke checks OK."
+echo "Smoke checks OK."

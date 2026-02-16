@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup/03_create_venv_and_install.sh
+# setup/install_python_deps.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -13,7 +13,7 @@ fi
 source ./setup_lib.sh
 
 if [ ! -f requirements.txt ]; then
-  echo "ERROR: requirements.txt not found. Run setup/02_write_base_files.sh first." >&2
+  echo "ERROR: requirements.txt not found in repo root." >&2
   exit 1
 fi
 

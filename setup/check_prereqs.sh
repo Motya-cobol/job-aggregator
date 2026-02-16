@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup/00_check_prereqs.sh
+# setup/check_prereqs.sh
 # -----------------------------------------------------------------------------
 # Clean-install gatekeeper. This runs BEFORE anything else.
 #

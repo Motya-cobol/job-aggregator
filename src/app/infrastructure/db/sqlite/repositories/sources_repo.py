@@ -98,3 +98,30 @@ def toggle_source(conn: sqlite3.Connection, source_id: int) -> None:
         (now, source_id),
     )
     conn.commit()
+
+
+def delete_source(conn: sqlite3.Connection, source_id: int) -> bool:
+    """
+    Delete source and all dependent records that reference it.
+    Returns True when a source row was deleted, False otherwise.
+    """
+    cur = conn.cursor()
+    cur.execute("BEGIN;")
+    try:
+        cur.execute(
+            "DELETE FROM pipeline WHERE job_id IN (SELECT id FROM jobs WHERE source_id = ?);",
+            (source_id,),
+        )
+        cur.execute(
+            "DELETE FROM job_tags WHERE job_id IN (SELECT id FROM jobs WHERE source_id = ?);",
+            (source_id,),
+        )
+        cur.execute("DELETE FROM jobs WHERE source_id = ?;", (source_id,))
+        cur.execute("DELETE FROM ingestion_runs WHERE source_id = ?;", (source_id,))
+        cur.execute("DELETE FROM sources WHERE id = ?;", (source_id,))
+        deleted = cur.rowcount > 0
+        conn.commit()
+        return deleted
+    except Exception:
+        conn.rollback()
+        raise

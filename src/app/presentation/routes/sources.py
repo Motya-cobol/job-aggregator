@@ -1,25 +1,117 @@
 from __future__ import annotations
 
+import json
 from typing import Optional
+
 from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 
-from app.settings import Settings
+from app.application.use_cases.ingest_source import ingest_source_now
 from app.infrastructure.db.sqlite.connection import connect
-from app.infrastructure.db.sqlite.schema import init_db
 from app.infrastructure.db.sqlite.repositories.sources_repo import (
-    get_source, list_sources, toggle_source, upsert_source
+    delete_source,
+    get_source,
+    list_sources,
+    toggle_source,
+    upsert_source,
 )
+from app.infrastructure.db.sqlite.schema import init_db
+from app.settings import Settings
 
 router = APIRouter()
 
-KIND_OPTIONS = ["RSS", "JSON_API", "GREENHOUSE", "LEVER", "HTML_SIMPLE"]
+KIND_OPTIONS = ["RSS", "SMARTRECRUITERS", "JSON_API", "GREENHOUSE", "LEVER", "HTML_SIMPLE"]
+
 
 def _to_int(v: Optional[str], default: int) -> int:
     try:
         return int(v) if v is not None and str(v).strip() != "" else default
     except Exception:
         return default
+
+
+def _parse_config_json(raw: str) -> dict:
+    text = (raw or "").strip() or "{}"
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Config JSON must be valid JSON: {exc.msg}") from exc
+    if not isinstance(data, dict):
+        raise ValueError("Config JSON must be a JSON object.")
+    return data
+
+
+def _render_source_form(
+    request: Request,
+    title: str,
+    source: object | None,
+    error: str | None = None,
+):
+    templates = request.app.state.templates
+    return templates.TemplateResponse(
+        "source_edit.html",
+        {
+            "request": request,
+            "title": title,
+            "kind_options": KIND_OPTIONS,
+            "source": source,
+            "error": error or "",
+        },
+    )
+
+
+def _source_form_data(
+    source_id: int | None,
+    name: str,
+    kind: str,
+    base_url: str,
+    enabled: int,
+    scan_interval_minutes: int,
+    config_json: str,
+) -> dict[str, object]:
+    return {
+        "id": source_id,
+        "name": name,
+        "kind": kind,
+        "base_url": base_url,
+        "enabled": enabled,
+        "scan_interval_minutes": scan_interval_minutes,
+        "config_json": config_json,
+    }
+
+
+def _render_source_form_error(
+    request: Request,
+    source_id: int | None,
+    name: str,
+    kind: str,
+    base_url: str,
+    enabled: int,
+    scan_interval_minutes: int,
+    config_json: str,
+    error: str,
+):
+    templates = request.app.state.templates
+    return templates.TemplateResponse(
+        "source_edit.html",
+        {
+            "request": request,
+            "title": "Edit Source" if source_id else "New Source",
+            "kind_options": KIND_OPTIONS,
+            "source": _source_form_data(
+                source_id=source_id,
+                name=name,
+                kind=kind,
+                base_url=base_url,
+                enabled=enabled,
+                scan_interval_minutes=scan_interval_minutes,
+                config_json=config_json,
+            ),
+            "error": error,
+        },
+        status_code=400,
+    )
+
 
 @router.get("/sources")
 def sources_list(request: Request):
@@ -36,17 +128,14 @@ def sources_list(request: Request):
         {"request": request, "title": "Sources", "sources": sources},
     )
 
+
 @router.get("/sources/new")
 def sources_new(request: Request):
-    templates = request.app.state.templates
-    return templates.TemplateResponse(
-        "source_edit.html",
-        {"request": request, "title": "New Source", "kind_options": KIND_OPTIONS, "source": None},
-    )
+    return _render_source_form(request, title="New Source", source=None)
+
 
 @router.get("/sources/{source_id}/edit")
 def sources_edit(request: Request, source_id: int):
-    templates = request.app.state.templates
     settings: Settings = request.app.state.settings
 
     conn = connect(settings.db_path)
@@ -54,10 +143,8 @@ def sources_edit(request: Request, source_id: int):
     src = get_source(conn, source_id)
     conn.close()
 
-    return templates.TemplateResponse(
-        "source_edit.html",
-        {"request": request, "title": "Edit Source", "kind_options": KIND_OPTIONS, "source": src},
-    )
+    return _render_source_form(request, title="Edit Source", source=src)
+
 
 @router.post("/sources/save")
 async def sources_save(request: Request):
@@ -76,17 +163,74 @@ async def sources_save(request: Request):
     config_json = str(form.get("config_json") or "{}").strip() or "{}"
 
     if not name or not kind or not base_url:
-        return RedirectResponse(url="/sources/new", status_code=303)
+        return _render_source_form_error(
+            request=request,
+            source_id=source_id,
+            name=name,
+            kind=kind,
+            base_url=base_url,
+            enabled=enabled,
+            scan_interval_minutes=scan_interval_minutes,
+            config_json=config_json,
+            error="Name, Kind, and Base URL are required.",
+        )
+
+    try:
+        config_data = _parse_config_json(config_json)
+    except ValueError as exc:
+        return _render_source_form_error(
+            request=request,
+            source_id=source_id,
+            name=name,
+            kind=kind,
+            base_url=base_url,
+            enabled=enabled,
+            scan_interval_minutes=scan_interval_minutes,
+            config_json=config_json,
+            error=str(exc),
+        )
+
+    if kind.upper() == "SMARTRECRUITERS":
+        company_identifier = str(config_data.get("company_identifier") or "").strip()
+        if not company_identifier:
+            return _render_source_form_error(
+                request=request,
+                source_id=source_id,
+                name=name,
+                kind=kind,
+                base_url=base_url,
+                enabled=enabled,
+                scan_interval_minutes=scan_interval_minutes,
+                config_json=config_json,
+                error="SMARTRECRUITERS sources require config_json.company_identifier.",
+            )
+        if "human_url" not in config_data:
+            config_data["human_url"] = base_url
+        if base_url == str(config_data.get("human_url") or "").strip():
+            config_data["human_url"] = base_url
+            config_data["base_url_machine"] = (
+                f"https://api.smartrecruiters.com/v1/companies/{company_identifier}/postings"
+            )
+            base_url = str(config_data["base_url_machine"])
+
+    config_json = json.dumps(config_data, ensure_ascii=True, separators=(",", ":"))
 
     conn = connect(settings.db_path)
     init_db(conn)
     upsert_source(
-        conn, source_id=source_id, name=name, kind=kind, base_url=base_url,
-        enabled=enabled, scan_interval_minutes=scan_interval_minutes, config_json=config_json,
+        conn,
+        source_id=source_id,
+        name=name,
+        kind=kind,
+        base_url=base_url,
+        enabled=enabled,
+        scan_interval_minutes=scan_interval_minutes,
+        config_json=config_json,
     )
     conn.close()
 
     return RedirectResponse(url="/sources", status_code=303)
+
 
 @router.post("/sources/{source_id}/toggle")
 def sources_toggle(source_id: int, request: Request):
@@ -96,5 +240,33 @@ def sources_toggle(source_id: int, request: Request):
     init_db(conn)
     toggle_source(conn, source_id)
     conn.close()
+
+    return RedirectResponse(url="/sources", status_code=303)
+
+
+@router.post("/sources/{source_id}/run")
+def sources_run(source_id: int, request: Request):
+    settings: Settings = request.app.state.settings
+
+    conn = connect(settings.db_path)
+    try:
+        init_db(conn)
+        ingest_source_now(conn, source_id=source_id)
+    finally:
+        conn.close()
+
+    return RedirectResponse(url=f"/jobs?source_id={source_id}", status_code=303)
+
+
+@router.post("/sources/{source_id}/delete")
+def sources_delete(source_id: int, request: Request):
+    settings: Settings = request.app.state.settings
+
+    conn = connect(settings.db_path)
+    try:
+        init_db(conn)
+        delete_source(conn, source_id)
+    finally:
+        conn.close()
 
     return RedirectResponse(url="/sources", status_code=303)

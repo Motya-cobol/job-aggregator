@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Jobs</h1>
+
+  <section class="card">
+    <form method="get" action="/jobs">
+      <label class="label">FTS query</label>
+      <input class="input" name="q" value="{{ q }}" placeholder="e.g. informatic*" />
+
+      <label class="label">Source</label>
+      <select class="input" name="source_id">
+        <option value="">All sources</option>
+        {% for s in sources %}
+          <option value="{{ s.id }}" {% if source_id == s.id %}selected{% endif %}>{{ s.name }}</option>
+        {% endfor %}
+      </select>
+
+      <label class="label">Status</label>
+      <select class="input" name="status">
+        <option value="">All statuses</option>
+        {% for item in statuses %}
+          <option value="{{ item }}" {% if status == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+
+      <p style="margin-top:12px;">
+        <button class="btn" type="submit">Apply filters</button>
+        <a class="btn secondary" href="/jobs">Reset</a>
+      </p>
+    </form>
+  </section>
+
+  <section class="card" style="margin-top:16px;">
+    {% if jobs|length == 0 %}
+      <p class="muted">No jobs found for current filters.</p>
+    {% else %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th><th>Source</th><th>Organization</th><th>Location</th><th>Status</th><th>Posting Date</th><th>Last Seen</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for j in jobs %}
+            <tr>
+              <td><a href="/jobs/{{ j.id }}">{{ j.title }}</a></td>
+              <td>{{ j.source_name }}</td>
+              <td>{{ j.organization }}</td>
+              <td>{{ j.location }}</td>
+              <td>{{ j.status }}</td>
+              <td class="mono">{{ j.posting_date if j.posting_date else "-" }}</td>
+              <td class="mono">{{ j.last_seen_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+{% endblock %}

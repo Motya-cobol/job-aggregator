@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# setup/05_smoke_test.sh
+# setup/smoke_test.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 if [ ! -d .venv ]; then
-  echo "ERROR: .venv not found. Run setup/03_create_venv_and_install.sh first." >&2
+  echo "ERROR: .venv not found. Run setup/install_python_deps.sh first." >&2
   exit 1
 fi
 

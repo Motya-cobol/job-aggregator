@@ -3,6 +3,9 @@
   <h1>{{ "Edit Source" if source else "New Source" }}</h1>
 
   <section class="card">
+    {% if error %}
+      <p style="color:#b91c1c; font-weight:600;">{{ error }}</p>
+    {% endif %}
     <form method="post" action="/sources/save">
       {% if source %}
         <input type="hidden" name="id" value="{{ source.id }}" />
@@ -21,9 +24,15 @@
           {% endif %}
         {% endfor %}
       </select>
+      <p class="muted" style="margin-top:6px;">
+        For <code>SMARTRECRUITERS</code>, set <code>config_json.company_identifier</code> (required).
+      </p>
 
-      <label class="label">Base URL</label>
+      <label class="label">Base URL (machine ingest URL preferred)</label>
       <input class="input" name="base_url" value="{{ source.base_url if source else '' }}" />
+      <p class="muted" style="margin-top:6px;">
+        You may enter a human careers URL for SmartRecruiters. It will be stored in <code>config_json.human_url</code>.
+      </p>
 
       <label class="label">Enabled</label>
       <input type="checkbox" name="enabled" {% if (source and source.enabled == 1) or (not source) %}checked{% endif %} />
@@ -33,6 +42,9 @@
 
       <label class="label">Config JSON</label>
       <textarea class="input" name="config_json" rows="8">{{ source.config_json if source else '{}' }}</textarea>
+      <p class="muted" style="margin-top:6px;">
+        Example: <code>{"company_identifier":"UniversityHealthNetwork","human_url":"https://forms.uhn.ca/UHNCareers"}</code>
+      </p>
 
       <p style="margin-top:12px;">
         <button class="btn" type="submit">Save</button>

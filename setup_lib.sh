@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # setup_lib.sh
 # -----------------------------------------------------------------------------
-# Shared helpers for setup scripts (Debian/Ubuntu/Linux Mint friendly).
+# Shared helpers for dependency setup scripts (Debian/Ubuntu/Linux Mint friendly).
 #
 # Environment flags:
 #   AUTO_INSTALL_OS_DEPS=1    # install missing OS deps without prompting (Debian-like only)
