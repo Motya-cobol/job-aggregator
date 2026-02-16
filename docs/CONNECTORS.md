@@ -28,9 +28,8 @@ A connector converts a `Source` row into normalized `JobPosting` objects.
 - `company_identifier` (required)
 - `smarttoken` (optional): API key sent as `X-SmartToken` header
 - `query` (optional): pass-through to `q` param
-- `filters` (optional): country/region/city/department/language
-- `pagination` (optional): limit/max_pages
-- `detail_fetch_policy` (optional): `always | new_only | never`
+- `limit` (optional): page size, default `100`
+- `max_pages` (optional): pagination cap, default `20`
 
 ## Normalized output model (JobPosting)
 Required fields for DB upsert:
@@ -45,3 +44,10 @@ Required fields for DB upsert:
 - `description_text`
 - `is_remote`
 - `raw_json` (optional; can be stored later if you add a column)
+
+### SmartRecruiters description behavior (current)
+- Prefer description content from detail payload (`jobAd.sections` and common description fields).
+- If description is missing or clearly placeholder text, fetch posting page URL via `requests` and extract rendered description HTML from:
+  - JSON-LD `JobPosting.description` when available
+  - common description containers as fallback
+- If still unavailable, fallback to posting URL string.

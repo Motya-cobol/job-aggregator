@@ -22,6 +22,10 @@ Implemented:
 - `GET /jobs` list (filter by q, status, source_id)
 - `GET /jobs/{id}` job detail
 - Use SQLite FTS: `jobs_fts MATCH ?`
+- Job detail description supports:
+  - text from connector normalization
+  - URL fallback when description text is missing
+  - rendered HTML when HTML description is stored
 
 Remaining from Phase 3+:
 5) Additional connectors

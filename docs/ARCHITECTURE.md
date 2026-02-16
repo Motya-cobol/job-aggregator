@@ -1,4 +1,4 @@
-# Architecture (Current: Phase 1 + Phase 2 + Phase 3 with ATS connectors)
+# Architecture (Current: Phase 3 with ATS connectors)
 
 ## Purpose
 A local-first job aggregator that:
@@ -54,6 +54,7 @@ Implemented routes:
   - RSS fetch/parse using `feedparser`
 - `src/app/infrastructure/connectors/smartrecruiters.py`
   - SmartRecruiters ATS Posting API list/detail fetch and normalization
+  - description ingestion from SmartRecruiters detail payload and posting URL fallback (no headless)
 - `src/app/application/use_cases/ingest_source.py`
   - synchronous ingestion orchestration: fetch -> parse -> upsert -> run stats
 
@@ -74,6 +75,7 @@ Exists:
 - Stable web shell + DB schema + sources UI + health checks
 - Synchronous ingestion for RSS and SmartRecruiters sources (manual "Run now")
 - Jobs list/detail UI with FTS-backed search
+- Job detail description supports plain text, URL fallback, and rendered HTML when stored
 
 Not implemented yet:
 - Additional connectors beyond RSS (JSON API, ATS-specific, HTML fallback)

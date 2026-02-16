@@ -21,6 +21,15 @@
 
   <section class="card" style="margin-top:16px;">
     <h2>Description</h2>
-    <div class="job-description">{{ job.description_text }}</div>
+    {% set desc = (job.description_text or '')|trim %}
+    {% if (desc.startswith('http://') or desc.startswith('https://')) and (' ' not in desc) %}
+      <div class="job-description">
+        <a class="mono" href="{{ desc }}" target="_blank" rel="noopener noreferrer">{{ desc }}</a>
+      </div>
+    {% elif '<' in desc and '>' in desc %}
+      <div class="job-description">{{ desc | safe }}</div>
+    {% else %}
+      <div class="job-description">{{ job.description_text }}</div>
+    {% endif %}
   </section>
 {% endblock %}

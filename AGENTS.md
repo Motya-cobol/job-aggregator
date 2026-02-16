@@ -33,35 +33,40 @@ Smoke tests:
 - `./setup/smoke_test.sh`
 - `./setup/smoke_routes.sh`
 
-## Your job (next phase work in this repo)
-Implement **Phase 3**: ingestion + jobs UI, while preserving stability on older hardware and avoiding headless browsing unless explicitly requested.
+## Current implementation status
+Phase 3 is implemented in this repo:
+- RSS and SmartRecruiters connectors
+- synchronous source ingestion from `/sources`
+- jobs list/detail UI with FTS search
+- source delete support
+- setup/runtime scripts simplified and dependency-focused
 
-### Requirements
-1) Add a minimal connector framework:
-   - `fetch(source) -> raw`
-   - `parse(raw, source) -> list[JobPosting]`
-   - Start with an RSS connector (feedparser); keep it simple.
-2) Add DB repository functions to upsert jobs and record ingestion_runs.
-3) Add routes + templates:
-   - `GET /jobs` list with `q` search (FTS), filters for `source_id` and `status`
-   - `GET /jobs/{id}` detail
-4) Add a button on `/sources` to “Run now” for a single source (POST), which performs ingestion synchronously (OK for now).
-5) Keep dependencies lightweight (do not add Playwright/Selenium; no ORM).
+### Route summary (current)
+- `GET /`
+- `GET /health`
+- `GET /sources`
+- `GET /sources/new`
+- `GET /sources/{id}/edit`
+- `POST /sources/save`
+- `POST /sources/{id}/toggle`
+- `POST /sources/{id}/delete`
+- `POST /sources/{id}/run`
+- `GET /jobs`
+- `GET /jobs/{id}`
 
-### Acceptance criteria
+### Validation
 - `./setup/smoke_test.sh` passes
 - `./setup/smoke_routes.sh` passes
-- Manual test:
-  - Add an RSS source in `/sources`
-  - Click “Run now”
-  - Jobs show up in `/jobs`
-  - `/jobs?q=informatic*` returns results via FTS
+- Manual checks:
+  - Add a source in `/sources`
+  - Click `Run now`
+  - Jobs appear in `/jobs`
+  - `/jobs?q=informatic*` returns FTS matches
+  - `/jobs/{id}` shows description text, URL fallback, or rendered HTML when available
 
-### Implementation guidance
+### Ongoing guidance
 - Keep code modular:
   - domain models/pure logic (new `src/app/domain/`)
   - infrastructure (connectors + db repos)
   - presentation (routes/templates)
 - Update docs if you change architecture: `docs/ARCHITECTURE.md` and `docs/ROADMAP.md`.
-
-Start by scanning the repo and proposing a small set of new files + edits, then implement them.

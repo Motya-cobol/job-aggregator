@@ -15,3 +15,6 @@ All project documentation is maintained under `docs/`.
 - Setup (dependencies only): `./run_setup_all.sh`
 - DB init: `./setup/init_db.sh`
 - Start runtime services: `./run_servers_all.sh`
+
+## Session continuity
+- Keep `AGENTS.md`, `docs/ARCHITECTURE.md`, and `docs/ROADMAP.md` updated whenever behavior changes.

@@ -55,6 +55,7 @@ Local columns:
 - organization = `company.name` (fallback to source.name)
 - posting_date = `releasedDate` (ISO string)
 - apply_url = detail `applyUrl` else detail `postingUrl` else list `ref`
+- when `id` is missing from list payload, connector attempts to resolve posting ID from `ref` URL
 
 ### Location
 Prefer `location.city`, `location.region`, `location.country` / `countryCode`.
@@ -64,8 +65,17 @@ Join non-empty with ", ".
 - is_remote = `location.remote` (boolean -> 0/1)
 
 ### Description
-From details, concatenate `jobAd.sections.*.text` (HTML may appear).
-Convert to text with BeautifulSoup `get_text(" ", strip=True)`.
+Description ingestion priority:
+1. Detail payload `jobAd.sections` and common description fields.
+2. If missing/placeholder, fetch posting URL (`postingUrl`/`ref`/`applyUrl`) with `requests` and parse:
+   - JSON-LD `JobPosting.description` (preferred)
+   - common job-description containers
+3. If still missing, store posting URL string as fallback.
+
+UI behavior in `/jobs/{id}`:
+- URL-only `description_text` renders as clickable link.
+- HTML `description_text` renders as HTML.
+- Plain text renders as plain text.
 
 ## DB upsert rules (do not clobber workflow fields)
 INSERT (new job):
