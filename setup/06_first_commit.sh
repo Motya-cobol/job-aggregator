@@ -1,15 +1,24 @@
 #!/usr/bin/env bash
+# setup/06_first_commit.sh
 set -euo pipefail
 
-echo "Creating initial git commit..."
-git add .
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
 
-if ! git commit -m "Initial scaffold: FastAPI + Jinja2 server-rendered UI"; then
-  echo
-  echo "If commit failed due to identity, set:"
-  echo "  git config --global user.name \"Your Name\""
-  echo "  git config --global user.email \"you@example.com\""
+if ! command -v git >/dev/null 2>&1; then
+  echo "ERROR: git not installed." >&2
   exit 1
 fi
 
-echo "Done: committed."
+if [ ! -d .git ]; then
+  git init
+fi
+
+git add -A
+
+if [ -n "$(git status --porcelain)" ]; then
+  git commit -m "Initial scaffold + Phase 2 DB + UI"
+  echo "Committed."
+else
+  echo "Nothing to commit."
+fi

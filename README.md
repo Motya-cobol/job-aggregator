@@ -6,11 +6,13 @@ Local job search aggregator (Health Informatics, Canada).
 - Local DB (SQLite first; Postgres later)
 - Stable ingestion via RSS/JSON/ATS APIs (headless browsing optional later)
 
-## Run locally
+## Quick start
 ```bash
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --app-dir src --reload
+./run_setup_all.sh
+./setup/07_run_dev_server.sh
 ```
 
-Open: http://127.0.0.1:8000
+Open:
+- http://127.0.0.1:8000
+- http://127.0.0.1:8000/health
+- http://127.0.0.1:8000/sources

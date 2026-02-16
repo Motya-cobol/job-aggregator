@@ -7,4 +7,12 @@ body { margin: 0; background: #f6f7f9; color: #111; }
 .nav a:hover { text-decoration: underline; }
 h1 { margin-top: 12px; }
 .muted { color: #555; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 0.95em; }
 .card { background: white; border: 1px solid #e6e6e6; border-radius: 10px; padding: 16px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+.label { display: block; margin-top: 10px; font-weight: 600; }
+.input { width: 100%; padding: 8px; margin-top: 6px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; background: #fff; }
+.btn { display: inline-block; padding: 8px 12px; border-radius: 8px; background: #111; color: #fff; text-decoration: none; border: none; cursor: pointer; }
+.btn.secondary { background: #666; }
+.linkbtn { background: none; border: none; color: #111; text-decoration: underline; cursor: pointer; padding: 0; }

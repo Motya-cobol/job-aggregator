@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Health</h1>
+  <section class="card">
+    <p><strong>DB path:</strong> {{ db_path }}</p>
+    <p><strong>DB opens:</strong> {{ "Yes" if db_exists else "No" }}</p>
+    <p><strong>DB size:</strong> {{ db_size }} bytes</p>
+    <hr />
+    <p><strong>Schema exists (tables):</strong> {{ "OK" if tables_ok else "NOT OK" }}</p>
+    <p><strong>FTS table exists (jobs_fts):</strong> {{ "OK" if fts_ok else "NOT OK" }}</p>
+  </section>
+{% endblock %}

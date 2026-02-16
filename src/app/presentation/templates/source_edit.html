@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ "Edit Source" if source else "New Source" }}</h1>
+
+  <section class="card">
+    <form method="post" action="/sources/save">
+      {% if source %}
+        <input type="hidden" name="id" value="{{ source.id }}" />
+      {% endif %}
+
+      <label class="label">Name</label>
+      <input class="input" name="name" value="{{ source.name if source else '' }}" />
+
+      <label class="label">Kind</label>
+      <select class="input" name="kind">
+        {% for k in kind_options %}
+          {% if source and source.kind == k %}
+            <option value="{{ k }}" selected>{{ k }}</option>
+          {% else %}
+            <option value="{{ k }}">{{ k }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+
+      <label class="label">Base URL</label>
+      <input class="input" name="base_url" value="{{ source.base_url if source else '' }}" />
+
+      <label class="label">Enabled</label>
+      <input type="checkbox" name="enabled" {% if (source and source.enabled == 1) or (not source) %}checked{% endif %} />
+
+      <label class="label">Scan interval (minutes)</label>
+      <input class="input" name="scan_interval_minutes" value="{{ source.scan_interval_minutes if source else 360 }}" />
+
+      <label class="label">Config JSON</label>
+      <textarea class="input" name="config_json" rows="8">{{ source.config_json if source else '{}' }}</textarea>
+
+      <p style="margin-top:12px;">
+        <button class="btn" type="submit">Save</button>
+        <a class="btn secondary" href="/sources">Cancel</a>
+      </p>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Sources</h1>
+  <p><a class="btn" href="/sources/new">New source</a></p>
+
+  <section class="card">
+    {% if sources|length == 0 %}
+      <p class="muted">No sources yet. Add one.</p>
+    {% else %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Enabled</th><th>Name</th><th>Kind</th><th>Base URL</th>
+            <th>Interval (min)</th><th>Last Success</th><th>Last Error</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in sources %}
+            <tr>
+              <td>{{ "Yes" if s.enabled == 1 else "No" }}</td>
+              <td>{{ s.name }}</td>
+              <td>{{ s.kind }}</td>
+              <td class="mono">{{ s.base_url }}</td>
+              <td>{{ s.scan_interval_minutes }}</td>
+              <td class="mono">{{ s.last_success_at if s.last_success_at else "-" }}</td>
+              <td class="mono">{{ s.last_error if s.last_error else "-" }}</td>
+              <td>
+                <a href="/sources/{{ s.id }}/edit">Edit</a>
+                <form method="post" action="/sources/{{ s.id }}/toggle" style="display:inline;">
+                  <button type="submit" class="linkbtn">
+                    {{ "Disable" if s.enabled == 1 else "Enable" }}
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </section>
+{% endblock %}

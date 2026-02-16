@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from fastapi import APIRouter, Request
 
 router = APIRouter()
@@ -7,10 +9,5 @@ def home(request: Request):
     templates = request.app.state.templates
     return templates.TemplateResponse(
         "home.html",
-        {
-            "request": request,
-            "title": "Home",
-            "app_name": "Local Job Aggregator",
-            "message": "Repo scaffold is up. Next: DB schema + sources + ingestion + search.",
-        },
+        {"request": request, "title": "Home"},
     )
