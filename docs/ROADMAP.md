@@ -9,6 +9,7 @@ Implemented:
 
 2) Connectors (stable-first)
 - RSS connector using `feedparser`
+- RSS connector generic human-listing augmentation for capped feeds (`human_url` + paginated HTML fallback)
 - SmartRecruiters connector using ATS Posting API (`requests`)
 - Njoyn XWEB connector using `requests` + BeautifulSoup
 - Minimal connector registry (`fetch(source)`, `parse(raw, source)`)
@@ -70,3 +71,22 @@ Remaining from Phase 3+:
 ## Known operational constraints
 - Some NJOYN sources may block plain HTTP clients while browser sessions still load listings.
 - In these cases ingestion is expected to fail with explicit actionable run errors until source/network allowlisting or alternate machine-readable endpoint is available.
+- Some RSS feeds are publisher-capped and do not expose pagination metadata; these require fallback augmentation via human listing pages to reach full coverage.
+
+## Planned implementation sequence for blocked sources
+Reference: `docs/INGESTION_ACCESS_PLAN.md`
+
+### Phase A (next): structured errors + backoff
+- Add DB fields for access policy/state and run diagnostics.
+- Persist machine-readable error codes and response metadata for blocked runs.
+- Apply exponential backoff to avoid repeated noisy runs.
+- Auto-mark blocked NJOYN sources as `BROWSER_ASSISTED_REQUIRED` (planned `access_state`).
+
+### Phase B: machine-endpoint discovery first
+- Detect and promote JSON/XHR/vendor API/RSS/XML endpoints.
+- Store endpoint in `config_json.base_url_machine`.
+- Switch eligible sources from `DIRECT_HTTP` to `API` mode.
+
+### Phase C: optional browser-assisted adapter
+- Add opt-in Playwright-based adapter process for high-value blocked sources.
+- Keep core app lightweight; adapter is optional and gated per source.

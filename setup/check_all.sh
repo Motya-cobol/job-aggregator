@@ -25,6 +25,7 @@ echo "==> unit tests (tests/test_njoyn_xweb.py)"
 source .venv/bin/activate
 export PYTHONPATH="$(pwd)/src"
 python ./tests/test_njoyn_xweb.py
+python ./tests/test_rss_html_fallback.py
 
 echo "==> compile check"
 python -m compileall -q src tests

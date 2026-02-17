@@ -1,0 +1,80 @@
+78:            <a href="#content" id="skipLink" class="skipLink" title="Skip to main content"><span>Skip to main content</span></a>
+84:                        <a href="https://careers.deloitte.ca" title="Deloitte" style="display:inline-block">
+94:                <a href="https://careers.deloitte.ca" title="Deloitte">
+103:            <form class="form-inline jobAlertsSearchForm" name="keywordsearch" method="get" action="/search/" xml:lang="en-US" lang="en-US" style="margin: 0;" role="search">
+133:                                        <a role="button" href="" class="search-clear-button btn-link">Clear</a>
+145:                    <a id="hamburgerToggleBtn" href="#" title="Menu" aria-label="Menu" class="dropdown-toggle" aria-controls="nav-collapse-design1" aria-expanded="false" role="button" data-toggle="collapse" data-target="#nav-collapse-design1"><span class="mobilelink fa fa-bars"></span></a>
+155:        <a id="langDropDownToggleBtn" class="dropdown-toggle languageselector" role="button" aria-expanded="false" data-toggle="dropdown" href="#" aria-controls="langListDropDown">Language <span class="caret"></span></a>
+158:                    <a role="menuItem" href="https://careers.deloitte.ca?locale=en_US" lang="en-US">English</a>
+161:                    <a role="menuItem" href="https://careers.deloitte.ca?locale=fr_CA" lang="fr-CA">Français (Canada)</a>
+167:					<a href="#" onclick="j2w.TC.handleViewProfileAction(event)" xml:lang="en-US" lang="en-US" style=" ">My Candidate Profile</a>
+173:                        <a class="empLoginLink " href="javascript:;" xml:lang="en-US" lang="en-US">Employee login</a>
+222:            <form class="form-inline jobAlertsSearchForm" name="keywordsearch" method="get" action="/search/" xml:lang="en-US" lang="en-US" style="margin: 0;" role="search">
+245:                <a href="javascript:void(0)" rel="advance" role="button" id="options-search" class="search-option-link btn-link" aria-controls="moreOptionsDiv" data-toggle="collapse" aria-expanded="false" data-moreOptions="Show more options" data-lessOptions="Show Fewer Options" data-target=".optionsDiv">Show more options</a>
+291:                                        <a role="button" href="" class="search-clear-button btn-link">Clear</a>
+343:    <div id="job-table">
+353:                                <li><a class="paginationItemFirst" href="/go/Experienced-professionals-opportunities/9604300/?q=&amp;sortColumn=referencedate&amp;sortDirection=desc" title="First Page"><span aria-hidden="true">«</span></a></li>
+354:                                            <li class=" "><a href="/go/Experienced-professionals-opportunities/9604300/?q=&amp;sortColumn=referencedate&amp;sortDirection=desc" rel="nofollow" title="Page 1">1</a></li>
+355:                                            <li class="active"><a href="/go/Experienced-professionals-opportunities/9604300/25/?q=&amp;sortColumn=referencedate&amp;sortDirection=desc" class="current-page" aria-current="page" rel="nofollow" title="Page 2">2</a></li>
+356:                                            <li class=" "><a href="/go/Experienced-professionals-opportunities/9604300/50/?q=&amp;sortColumn=referencedate&amp;sortDirection=desc" rel="nofollow" title="Page 3">3</a></li>
+357:                                            <li class=" "><a href="/go/Experienced-professionals-opportunities/9604300/75/?q=&amp;sortColumn=referencedate&amp;sortDirection=desc" rel="nofollow" title="Page 4">4</a></li>
+358:                                            <li class=" "><a href="/go/Experienced-professionals-opportunities/9604300/100/?q=&amp;sortColumn=referencedate&amp;sortDirection=desc" rel="nofollow" title="Page 5">5</a></li>
+359:                                <li><a class="paginationItemLast" href="/go/Experienced-professionals-opportunities/9604300/325/?q=&amp;sortColumn=referencedate&amp;sortDirection=desc" rel="nofollow" title="Last Page"><span aria-hidden="true">»</span></a></li>
+366:				<table id="searchresults" class="searchResults full table table-striped table-hover" cellpadding="0" cellspacing="0" aria-label="Search results for . Page 2 of 14, Results 26 to 50 of 339">
+368:                            <tr id="search-results-filter" class="hidden-phone">
+384:                                        <a id="reset" role="button" href="/go/Experienced-professionals-opportunities/9604300/?q=#reset">Reset</a>
+416:                            <tr class="data-row">
+418:													<span class="jobTitle hidden-phone">
+419:														<a href="/job/Montreal%2C-QC-Conseiller%28%C3%A8re%29-principal%28e%29%2C-Infrastructure-et-immobilier-%28Montr%C3%A9al%29-QC-H3B-4T9/1319507000/" class="jobTitle-link">Conseiller(ère) principal(e), Infrastructure et immobilier (Montréal)</a>
+421:                                                    <div class="jobdetail-phone visible-phone">
+422:                                                                    <span class="jobTitle visible-phone">
+423:                                                                        <a class="jobTitle-link" href="/job/Montreal%2C-QC-Conseiller%28%C3%A8re%29-principal%28e%29%2C-Infrastructure-et-immobilier-%28Montr%C3%A9al%29-QC-H3B-4T9/1319507000/">Conseiller(ère) principal(e), Infrastructure et immobilier (Montréal)</a>
+425:                                                                    <span class="jobLocation visible-phone">
+427:        <span class="jobLocation">
+431:                                                                    <span class="jobDate visible-phone">Feb 15, 2026
+437:        <span class="jobLocation">
+445:                            <tr class="data-row">
+447:													<span class="jobTitle hidden-phone">
+448:														<a href="/job/Montreal%2C-QC-Manager%2C-Supply-Chain-&amp;-Network-Operations-Manufacturing-Strategy-and-Smart-Operations-QC-H3B-4T9/1328515400/" class="jobTitle-link">Manager, Supply Chain &amp; Network Operations - Manufacturing Strategy and Smart Operations</a>
+450:                                                    <div class="jobdetail-phone visible-phone">
+451:                                                                    <span class="jobTitle visible-phone">
+452:                                                                        <a class="jobTitle-link" href="/job/Montreal%2C-QC-Manager%2C-Supply-Chain-&amp;-Network-Operations-Manufacturing-Strategy-and-Smart-Operations-QC-H3B-4T9/1328515400/">Manager, Supply Chain &amp; Network Operations - Manufacturing Strategy and Smart Operations</a>
+454:                                                                    <span class="jobLocation visible-phone">
+456:        <span class="jobLocation">
+460:                                                                    <span class="jobDate visible-phone">Feb 15, 2026
+466:        <span class="jobLocation">
+474:                            <tr class="data-row">
+476:													<span class="jobTitle hidden-phone">
+477:														<a href="/job/Toronto%2C-ON-Manager%2C-Data-Modernization-and-Intelligence%2C-Deloitte-Global-Technology-ON-M5C-3G7/1312453300/" class="jobTitle-link">Manager, Data Modernization and Intelligence, Deloitte Global Technology</a>
+479:                                                    <div class="jobdetail-phone visible-phone">
+480:                                                                    <span class="jobTitle visible-phone">
+481:                                                                        <a class="jobTitle-link" href="/job/Toronto%2C-ON-Manager%2C-Data-Modernization-and-Intelligence%2C-Deloitte-Global-Technology-ON-M5C-3G7/1312453300/">Manager, Data Modernization and Intelligence, Deloitte Global Technology</a>
+483:                                                                    <span class="jobLocation visible-phone">
+485:        <span class="jobLocation">
+489:                                                                    <span class="jobDate visible-phone">Feb 14, 2026
+495:        <span class="jobLocation">
+503:                            <tr class="data-row">
+505:													<span class="jobTitle hidden-phone">
+506:														<a href="/job/Toronto%2C-ON-Workplace-Services-Professional-%286-month-contract%29-ON-M5C-3G7/1357012000/" class="jobTitle-link">Workplace Services Professional (6-month contract)</a>
+508:                                                    <div class="jobdetail-phone visible-phone">
+509:                                                                    <span class="jobTitle visible-phone">
+510:                                                                        <a class="jobTitle-link" href="/job/Toronto%2C-ON-Workplace-Services-Professional-%286-month-contract%29-ON-M5C-3G7/1357012000/">Workplace Services Professional (6-month contract)</a>
+512:                                                                    <span class="jobLocation visible-phone">
+514:        <span class="jobLocation">
+518:                                                                    <span class="jobDate visible-phone">Feb 14, 2026
+524:        <span class="jobLocation">
+532:                            <tr class="data-row">
+534:													<span class="jobTitle hidden-phone">
+535:														<a href="/job/Toronto%2C-ON-Workplace-Services-Professional-ON-M5C-3G7/1357006700/" class="jobTitle-link">Workplace Services Professional</a>
+537:                                                    <div class="jobdetail-phone visible-phone">
+538:                                                                    <span class="jobTitle visible-phone">
+539:                                                                        <a class="jobTitle-link" href="/job/Toronto%2C-ON-Workplace-Services-Professional-ON-M5C-3G7/1357006700/">Workplace Services Professional</a>
+541:                                                                    <span class="jobLocation visible-phone">
+543:        <span class="jobLocation">
+547:                                                                    <span class="jobDate visible-phone">Feb 14, 2026
+553:        <span class="jobLocation">
+561:                            <tr class="data-row">
+563:													<span class="jobTitle hidden-phone">
+564:														<a href="/job/Toronto%2C-ON-Senior-Business-Integration-Specialist-%2816-month-contract%29-ON-M5C-3G7/1356918400/" class="jobTitle-link">Senior Business Integration Specialist (16-month contract)</a>
+566:                                                    <div class="jobdetail-phone visible-phone">
+567:                                                                    <span class="jobTitle visible-phone">

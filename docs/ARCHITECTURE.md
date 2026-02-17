@@ -55,6 +55,7 @@ Implemented routes:
   - connector dispatch by source kind
 - `src/app/infrastructure/connectors/rss.py`
   - RSS fetch/parse using `feedparser`
+  - generic fallback: when RSS feed is capped and `human_url` is available, augment from paginated human listing HTML
 - `src/app/infrastructure/connectors/smartrecruiters.py`
   - SmartRecruiters ATS Posting API list/detail fetch and normalization
   - description ingestion from SmartRecruiters detail payload and posting URL fallback (no headless)
@@ -74,6 +75,7 @@ Implemented routes:
   - SmartRecruiters detection heuristics from URL/HTML/script references
 - `src/app/infrastructure/discovery/rss_detector.py`
   - RSS/Atom detection heuristics from content-type/XML/link tags
+  - includes default config for capped-feed HTML fallback augmentation
 - `src/app/infrastructure/discovery/njoyn_xweb_detector.py`
   - Njoyn URL signature detection and listing URL normalization
   - pattern for future detector files (Greenhouse/Lever/Workday)
@@ -110,3 +112,15 @@ Not implemented yet:
 - Certain sources can return anti-bot challenge pages to plain HTTP clients (`requests`, `curl`) while normal browsers still load jobs.
 - For NJOYN, ingestion detects these responses and raises clear run errors instead of silently parsing `0` jobs.
 - This behavior is by design to make source/network blockers diagnosable from `/sources` and DB run logs.
+
+## Planned architecture extension (access modes)
+Reference: `docs/INGESTION_ACCESS_PLAN.md`
+
+Planned source policy model:
+- `access_mode`: `DIRECT_HTTP`, `API`, `BROWSER_ASSISTED`
+- `access_state`: `READY`, `BROWSER_ASSISTED_REQUIRED`, `BACKOFF`
+
+Planned behavior:
+- NJOYN sources begin in `DIRECT_HTTP`.
+- When WAF/challenge blocks are detected, source is marked `BROWSER_ASSISTED_REQUIRED` and backoff is applied.
+- When a machine endpoint is discovered, source is promoted to `API` mode and `config_json.base_url_machine` is used.

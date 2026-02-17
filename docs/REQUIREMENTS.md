@@ -25,3 +25,17 @@ Instead of using headless browsing, the app must support **ATS-backed connectors
 - Connector must tolerate pagination and partial/missing fields.
 - Ingestion must never overwrite human workflow fields (`status`, keyword scoring) on updates.
 - If a source is blocked by anti-bot controls (challenge/redirect), ingestion must fail with a clear actionable error message rather than silently returning zero parsed jobs.
+- For capped RSS feeds, connector should support optional augmentation from human listing pagination when safe selectors and stable URLs are available.
+
+## Planned WAF-resilience requirements
+Reference: `docs/INGESTION_ACCESS_PLAN.md`
+
+- Add source access policy model:
+  - `access_mode`: `DIRECT_HTTP`, `API`, `BROWSER_ASSISTED`
+  - blocked NJOYN sources must be marked `BROWSER_ASSISTED_REQUIRED` (via planned `access_state`).
+- Prefer machine endpoints over page scraping:
+  - discover JSON/XHR/vendor API/RSS/XML endpoints and store as `config_json.base_url_machine`.
+- Add structured blocked-source diagnostics and backoff:
+  - error codes: `WAF_REDIRECT`, `CAPTCHA_PAGE`, `UNEXPECTED_DESTINATION` (plus fetch/parse codes).
+  - persist diagnostics fields (`final_url`, `content_type`, response sample hash/sample).
+- Optional browser-assisted adapter must be explicit opt-in and not required for baseline local setup.

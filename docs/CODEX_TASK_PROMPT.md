@@ -12,6 +12,7 @@ Do not create or use a separate `doc/` directory.
 5. `docs/CONNECTORS.md`
 6. `docs/SMARTRECRUITERS.md`
 7. `docs/NJOYN_XWEB.md`
+8. `docs/INGESTION_ACCESS_PLAN.md` (for planned WAF/access-mode implementation)
 
 ## Current project focus
 - Local-first FastAPI app with SQLite and server-rendered templates.
@@ -36,12 +37,18 @@ Do not create or use a separate `doc/` directory.
 - `./setup/smoke_test.sh`
 - `./setup/smoke_routes.sh`
 - `python tests/test_njoyn_xweb.py` (when NJOYN connector/discovery code changes)
+- `python tests/test_rss_html_fallback.py` (when RSS fallback/augmentation changes)
 - `./setup/check_all.sh`
 
 ## NJOYN debugging checklist
 - Run `python tests/debug_njoyn_live.py --url "<njoyn url>"`.
 - If response is redirected to `validate.perfdrive.com` or returns challenge HTML, treat as upstream bot-protection block.
 - Ensure failures are explicit in `/sources` and DB (`sources.last_error`, `ingestion_runs.error`), not silent zero parsing.
+
+## RSS debugging checklist
+- Run `python tests/debug_rss_source.py --url "<rss url>"`.
+- If feed is capped (e.g., 10 items, no `rel=next`/OpenSearch hints), treat feed as limited publisher output.
+- For RSS-detected sources with `human_url`, use generic paginated HTML augmentation via RSS connector config.
 
 ## Local run flow
 1. `./run_setup_all.sh`

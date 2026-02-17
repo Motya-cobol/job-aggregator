@@ -106,3 +106,4 @@ When `kind=SMARTRECRUITERS`:
 
 ## Related note
 - For Njoyn-specific behavior, discovery, and blocked-source diagnostics, see `docs/NJOYN_XWEB.md`.
+- For generic RSS capped-feed fallback behavior and feed coverage diagnostics, see `docs/CONNECTORS.md` and `tests/debug_rss_source.py`.

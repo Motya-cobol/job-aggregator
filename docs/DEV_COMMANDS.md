@@ -35,6 +35,10 @@ AUTO_INSTALL_OS_DEPS=1 ./run_setup_all.sh
 ./setup/smoke_njoyn.sh
 # Deterministic NJOYN unit coverage:
 python tests/test_njoyn_xweb.py
+# Deterministic RSS capped-feed fallback coverage:
+python tests/test_rss_html_fallback.py
+# Live RSS feed diagnostics (count/pagination/variants):
+python tests/debug_rss_source.py --url "https://careers.deloitte.ca/services/rss/category/?catid=9604300"
 # Live NJOYN debug (prints discovery/fetch/parse diagnostics):
 python tests/debug_njoyn_live.py --url "https://clients.njoyn.com/cl3/xweb/xweb.asp?CLID=53103&page=joblisting&lang=1"
 # Unified local checks:

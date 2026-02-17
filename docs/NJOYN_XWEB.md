@@ -68,3 +68,15 @@ Connector behavior:
 - guards are applied on listing fetch, paginated listing fetches, and detail fetches.
 
 These errors are persisted in source run metadata (`sources.last_error`, `ingestion_runs.error`) and shown in `/sources`.
+
+## Planned access-mode evolution
+Reference: `docs/INGESTION_ACCESS_PLAN.md`
+
+- `access_mode` target values:
+  - `DIRECT_HTTP`
+  - `API`
+  - `BROWSER_ASSISTED`
+- NJOYN default starts as `DIRECT_HTTP`.
+- When WAF blocks are detected, source should be marked `BROWSER_ASSISTED_REQUIRED` (planned `access_state`).
+- If machine endpoint is discovered, save to `config_json.base_url_machine` and ingest via `API` mode.
+- Optional cookie/session bridge via `config_json.request_headers` and `config_json.request_cookies` is allowed as an intermediate manual workaround.

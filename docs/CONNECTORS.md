@@ -14,6 +14,12 @@ A connector converts a `Source` row into normalized `JobPosting` objects.
 - `SMARTRECRUITERS` (ATS API; requests + JSON)
 - `NJOYN_XWEB` (Njoyn HTML `xweb.asp`; requests + BeautifulSoup)
 
+### RSS coverage behavior (current)
+- Base mode reads feed entries directly.
+- For RSS-detected sources with `config_json.human_url`, connector can augment capped feeds by crawling paginated human listing pages and extracting job links/details.
+- This behavior is generic for any RSS-detected source, not Deloitte-specific.
+- Auto-detected RSS sources now include fallback config defaults (`html_fallback`, `rss_min_items`, `max_pages`, `max_detail_fetch`).
+
 ## Connector selection
 - `connector = source.kind.upper()`
 - Dispatch:
@@ -70,6 +76,12 @@ Rollout order for each new detector:
 ### Common fields
 - `human_url` (optional): the user-facing careers page URL
 - `user_agent` (optional override)
+- `base_url_machine` (optional): machine endpoint preferred over human page when known
+- `request_headers` (optional): short-lived/manual header bridge for blocked sources
+- `request_cookies` (optional): short-lived/manual cookie bridge for blocked sources
+- `source_notes` (optional): operational notes (allowlisting, escalation context)
+- `html_fallback` (optional bool): for RSS sources, allow paginated human-page augmentation
+- `rss_min_items` (optional int): RSS count threshold below which HTML fallback triggers
 
 ### SmartRecruiters-specific fields
 - `company_identifier` (required)
@@ -90,6 +102,24 @@ Rollout order for each new detector:
   - `validate.perfdrive.com` redirect (Radware Bot Manager)
   - unexpected non-Njoyn destination content
   - challenge page markers in response HTML
+
+## Planned access policy model
+Reference: `docs/INGESTION_ACCESS_PLAN.md`
+
+Planned `sources.access_mode` values:
+- `DIRECT_HTTP`
+- `API`
+- `BROWSER_ASSISTED`
+
+Planned `sources.access_state` values:
+- `READY`
+- `BROWSER_ASSISTED_REQUIRED`
+- `BACKOFF`
+
+NJOYN planned transition:
+- default `DIRECT_HTTP`
+- on WAF block: auto-mark `BROWSER_ASSISTED_REQUIRED`
+- if machine endpoint found: switch to `API` and ingest from `config_json.base_url_machine`
 
 ## Normalized output model (JobPosting)
 Required fields for DB upsert:

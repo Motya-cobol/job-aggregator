@@ -29,7 +29,15 @@ def detect_rss(
     if not rss_url:
         return None
 
-    config = {"human_url": human_url}
+    config = {
+        "human_url": human_url,
+        # Generic RSS fallback path for capped feeds:
+        # augment with paginated human listing when feed output is too small.
+        "html_fallback": True,
+        "rss_min_items": 25,
+        "max_pages": 20,
+        "max_detail_fetch": 200,
+    }
     return DiscoveryResult(
         ok=True,
         kind="RSS",
