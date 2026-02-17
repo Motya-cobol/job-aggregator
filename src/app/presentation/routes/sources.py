@@ -6,6 +6,7 @@ from typing import Optional
 from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 
+from app.application.use_cases.discover_source import SourceDiscoveryRequest, discover_source
 from app.application.use_cases.ingest_source import ingest_source_now
 from app.infrastructure.db.sqlite.connection import connect
 from app.infrastructure.db.sqlite.repositories.sources_repo import (
@@ -20,7 +21,15 @@ from app.settings import Settings
 
 router = APIRouter()
 
-KIND_OPTIONS = ["RSS", "SMARTRECRUITERS", "JSON_API", "GREENHOUSE", "LEVER", "HTML_SIMPLE"]
+KIND_OPTIONS = [
+    "RSS",
+    "SMARTRECRUITERS",
+    "NJOYN_XWEB",
+    "JSON_API",
+    "GREENHOUSE",
+    "LEVER",
+    "HTML_SIMPLE",
+]
 
 
 def _to_int(v: Optional[str], default: int) -> int:
@@ -113,19 +122,44 @@ def _render_source_form_error(
     )
 
 
+def _load_sources(settings: Settings):
+    conn = connect(settings.db_path)
+    try:
+        init_db(conn)
+        return list_sources(conn)
+    finally:
+        conn.close()
+
+
+def _sources_page_context(
+    request: Request,
+    sources,
+    *,
+    discovery: object | None = None,
+    discovery_error: str = "",
+    discovery_human_url: str = "",
+    discovery_name: str = "",
+):
+    return {
+        "request": request,
+        "title": "Sources",
+        "sources": sources,
+        "discovery": discovery,
+        "discovery_error": discovery_error,
+        "discovery_human_url": discovery_human_url,
+        "discovery_name": discovery_name,
+    }
+
+
 @router.get("/sources")
 def sources_list(request: Request):
     templates = request.app.state.templates
     settings: Settings = request.app.state.settings
 
-    conn = connect(settings.db_path)
-    init_db(conn)
-    sources = list_sources(conn)
-    conn.close()
-
+    sources = _load_sources(settings)
     return templates.TemplateResponse(
         "sources_list.html",
-        {"request": request, "title": "Sources", "sources": sources},
+        _sources_page_context(request, sources),
     )
 
 
@@ -268,5 +302,74 @@ def sources_delete(source_id: int, request: Request):
         delete_source(conn, source_id)
     finally:
         conn.close()
+
+    return RedirectResponse(url="/sources", status_code=303)
+
+
+@router.post("/sources/discover")
+async def sources_discover(request: Request):
+    templates = request.app.state.templates
+    settings: Settings = request.app.state.settings
+    form = await request.form()
+
+    human_url = str(form.get("human_url") or "").strip()
+    name = str(form.get("name") or "").strip()
+
+    result = discover_source(SourceDiscoveryRequest(human_url=human_url))
+    sources = _load_sources(settings)
+
+    discovery = None
+    if result.ok:
+        discovery = {
+            "kind": result.kind or "",
+            "base_url": result.base_url or "",
+            "config_json": result.config_json or "{}",
+            "confidence": result.confidence,
+            "evidence": result.evidence,
+            "suggested_name": name or (result.suggested_name or "Auto-detected Source"),
+            "human_url": human_url,
+        }
+
+    return templates.TemplateResponse(
+        "sources_list.html",
+        _sources_page_context(
+            request,
+            sources,
+            discovery=discovery,
+            discovery_error=result.error or "",
+            discovery_human_url=human_url,
+            discovery_name=name,
+        ),
+    )
+
+
+@router.post("/sources/discover-save")
+async def sources_discover_save(request: Request):
+    settings: Settings = request.app.state.settings
+    form = await request.form()
+
+    name = str(form.get("name") or "").strip()
+    kind = str(form.get("kind") or "").strip()
+    base_url = str(form.get("base_url") or "").strip()
+    config_json = str(form.get("config_json") or "{}").strip() or "{}"
+    enabled = 1
+    scan_interval_minutes = 360
+
+    if not name or not kind or not base_url:
+        return RedirectResponse(url="/sources", status_code=303)
+
+    conn = connect(settings.db_path)
+    init_db(conn)
+    upsert_source(
+        conn,
+        source_id=None,
+        name=name,
+        kind=kind,
+        base_url=base_url,
+        enabled=enabled,
+        scan_interval_minutes=scan_interval_minutes,
+        config_json=config_json,
+    )
+    conn.close()
 
     return RedirectResponse(url="/sources", status_code=303)

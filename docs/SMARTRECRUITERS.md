@@ -98,3 +98,11 @@ When `kind=SMARTRECRUITERS`:
 - optionally provide a preset config template for UHN:
   - company_identifier = "UniversityHealthNetwork"
   - human_url = "https://forms.uhn.ca/UHNCareers"
+
+## Discovery note
+- `/sources` auto-discovery includes a known mapping for:
+  - `https://forms.uhn.ca/UHNCareers`
+- This allows SmartRecruiters detection without JS execution for that URL.
+
+## Related note
+- For Njoyn-specific behavior, discovery, and blocked-source diagnostics, see `docs/NJOYN_XWEB.md`.

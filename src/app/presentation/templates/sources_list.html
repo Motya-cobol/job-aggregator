@@ -3,6 +3,43 @@
   <h1>Sources</h1>
   <p><a class="btn" href="/sources/new">New source</a></p>
 
+  <section class="card" style="margin-bottom:16px;">
+    <h2>Auto-Detect Source</h2>
+    <p class="muted">Paste a human careers URL. The app will try to detect connector kind, machine URL, and config.</p>
+    <form method="post" action="/sources/discover">
+      <label class="label">Human URL</label>
+      <input class="input" name="human_url" value="{{ discovery_human_url }}" placeholder="https://forms.uhn.ca/UHNCareers" />
+
+      <label class="label">Name (optional)</label>
+      <input class="input" name="name" value="{{ discovery_name }}" placeholder="UHN Careers" />
+
+      <p style="margin-top:12px;">
+        <button class="btn" type="submit">Detect</button>
+      </p>
+    </form>
+
+    {% if discovery_error %}
+      <p style="color:#b91c1c; font-weight:600;">{{ discovery_error }}</p>
+    {% endif %}
+
+    {% if discovery %}
+      <hr style="margin:16px 0;" />
+      <p><strong>Detected kind:</strong> {{ discovery.kind }}</p>
+      <p><strong>Confidence:</strong> {{ "%.2f"|format(discovery.confidence) }}</p>
+      <p><strong>Evidence:</strong> {{ discovery.evidence }}</p>
+      <p><strong>Base URL:</strong> <span class="mono">{{ discovery.base_url }}</span></p>
+      <p><strong>Config JSON:</strong> <span class="mono">{{ discovery.config_json }}</span></p>
+
+      <form method="post" action="/sources/discover-save">
+        <input type="hidden" name="name" value="{{ discovery.suggested_name }}" />
+        <input type="hidden" name="kind" value="{{ discovery.kind }}" />
+        <input type="hidden" name="base_url" value="{{ discovery.base_url }}" />
+        <input type="hidden" name="config_json" value="{{ discovery.config_json }}" />
+        <button class="btn" type="submit">Save Detected Source</button>
+      </form>
+    {% endif %}
+  </section>
+
   <section class="card">
     {% if sources|length == 0 %}
       <p class="muted">No sources yet. Add one.</p>

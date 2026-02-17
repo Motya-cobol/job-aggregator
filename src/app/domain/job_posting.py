@@ -16,6 +16,7 @@ class JobPosting:
     posting_date: Optional[str]
     apply_url: str
     description_text: str
+    canonical_hash_key: Optional[str] = None
 
 
 def _norm(value: str) -> str:
@@ -23,6 +24,9 @@ def _norm(value: str) -> str:
 
 
 def compute_job_hash(source_id: int, job: JobPosting) -> str:
+    if job.canonical_hash_key:
+        return sha256(job.canonical_hash_key.encode("utf-8")).hexdigest()
+
     stable_id = job.external_id or job.apply_url or job.title
     payload = "|".join(
         [

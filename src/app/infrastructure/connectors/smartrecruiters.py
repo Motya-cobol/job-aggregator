@@ -208,35 +208,6 @@ def _description_url(payload: dict[str, Any], listing: dict[str, Any]) -> str:
     return ""
 
 
-def _description_text(payload: dict[str, Any]) -> str:
-    # Most complete source when available.
-    job_ad = payload.get("jobAd")
-    parts: list[str] = []
-    if isinstance(job_ad, dict):
-        parts.extend(_extract_section_text(job_ad.get("sections")))
-
-    # Fallback fields seen in several SmartRecruiters payload variants.
-    for key in (
-        "description",
-        "jobDescription",
-        "qualifications",
-        "responsibilities",
-        "additionalInformation",
-    ):
-        text = _html_to_text(payload.get(key))
-        if text:
-            parts.append(text)
-
-    unique_parts: list[str] = []
-    seen: set[str] = set()
-    for part in parts:
-        normalized = " ".join(part.split())
-        if normalized and normalized not in seen:
-            seen.add(normalized)
-            unique_parts.append(part)
-    return "\n\n".join(unique_parts)
-
-
 def _description_html(payload: dict[str, Any]) -> str:
     parts: list[str] = []
     job_ad = payload.get("jobAd")
@@ -262,30 +233,6 @@ def _description_html(payload: dict[str, Any]) -> str:
             seen.add(normalized)
             unique_parts.append(part.strip())
     return "\n\n".join(unique_parts)
-
-
-def _extract_section_text(sections: Any) -> list[str]:
-    parts: list[str] = []
-    if isinstance(sections, list):
-        for section in sections:
-            if isinstance(section, dict):
-                # Typical: {"title": "...", "text": "<p>...</p>"}
-                text = _html_to_text(section.get("text"))
-                if text:
-                    parts.append(text)
-                # Some payloads embed nested section maps.
-                for value in section.values():
-                    if isinstance(value, (dict, list)):
-                        parts.extend(_extract_section_text(value))
-    elif isinstance(sections, dict):
-        for value in sections.values():
-            if isinstance(value, dict):
-                text = _html_to_text(value.get("text"))
-                if text:
-                    parts.append(text)
-            if isinstance(value, (dict, list)):
-                parts.extend(_extract_section_text(value))
-    return parts
 
 
 def _extract_section_html(sections: Any) -> list[str]:

@@ -10,6 +10,7 @@ Implemented:
 2) Connectors (stable-first)
 - RSS connector using `feedparser`
 - SmartRecruiters connector using ATS Posting API (`requests`)
+- Njoyn XWEB connector using `requests` + BeautifulSoup
 - Minimal connector registry (`fetch(source)`, `parse(raw, source)`)
 
 3) Ingestion pipeline
@@ -40,3 +41,32 @@ Remaining from Phase 3+:
 ## Phase 4 (application pipeline)
 - Pipeline stages (e.g., NONE → SHORTLISTED → APPLIED → INTERVIEW → OFFER/REJECTED)
 - UI to move jobs through stages + notes + “export to LaTeX resume” hooks
+
+## Phase 4.1 (implemented baseline)
+- Source auto-discovery from human URL in `/sources` UI.
+- Implemented detectors:
+  - SmartRecruiters
+  - Njoyn XWEB
+  - RSS/Atom
+- Known-source mapping:
+  - `https://forms.uhn.ca/UHNCareers` -> SmartRecruiters `UniversityHealthNetwork`
+- Discovery can preview and save detected `kind`, `base_url`, and `config_json` without DB migration.
+- Discovery errors are user-visible in page without HTTP 400 response.
+
+## Phase 4.2 (next)
+- Expand discovery with modular ATS detectors:
+  - Greenhouse
+  - Lever
+  - Workday
+- Njoyn HTML connector implemented:
+  - `NJOYN_XWEB` connector with detail-page normalization and capped pagination/detail fetch
+  - URL-based detector and listing URL normalization for `/xweb/xweb.asp`
+  - explicit blocked-source diagnostics for Radware/challenge redirects and content mismatches
+- Keep detector-per-file structure in `src/app/infrastructure/discovery/`:
+  - no monolithic `source_discovery.py` growth
+- Add detector-level fixtures/tests for URL/HTML signatures.
+- Keep known mappings in `known_sources.py` only for deterministic fallback cases.
+
+## Known operational constraints
+- Some NJOYN sources may block plain HTTP clients while browser sessions still load listings.
+- In these cases ingestion is expected to fail with explicit actionable run errors until source/network allowlisting or alternate machine-readable endpoint is available.

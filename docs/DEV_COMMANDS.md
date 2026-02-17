@@ -31,6 +31,23 @@ AUTO_INSTALL_OS_DEPS=1 ./run_setup_all.sh
 ```bash
 ./setup/smoke_test.sh
 ./setup/smoke_routes.sh
+# Optional network smoke for NJOYN discovery + ingest + FTS:
+./setup/smoke_njoyn.sh
+# Deterministic NJOYN unit coverage:
+python tests/test_njoyn_xweb.py
+# Live NJOYN debug (prints discovery/fetch/parse diagnostics):
+python tests/debug_njoyn_live.py --url "https://clients.njoyn.com/cl3/xweb/xweb.asp?CLID=53103&page=joblisting&lang=1"
+# Unified local checks:
+./setup/check_all.sh
+# Include network-dependent NJOYN smoke in unified checks:
+RUN_NETWORK_SMOKE=1 ./setup/check_all.sh
+```
+
+## DB inspection helpers
+```bash
+sqlite3 data/jobs.sqlite3 "select id,name,kind,last_success_at,last_error from sources order by id;"
+sqlite3 data/jobs.sqlite3 "select id,source_id,fetched_count,parsed_count,upserted_count,error from ingestion_runs order by id desc limit 20;"
+sqlite3 data/jobs.sqlite3 "select source_id,count(*) from jobs group by source_id order by source_id;"
 ```
 
 ## Initialize/reset DB schema

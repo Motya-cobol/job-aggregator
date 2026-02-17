@@ -24,3 +24,4 @@ Instead of using headless browsing, the app must support **ATS-backed connectors
 - Connector must work with plain `requests` (no browser).
 - Connector must tolerate pagination and partial/missing fields.
 - Ingestion must never overwrite human workflow fields (`status`, keyword scoring) on updates.
+- If a source is blocked by anti-bot controls (challenge/redirect), ingestion must fail with a clear actionable error message rather than silently returning zero parsed jobs.

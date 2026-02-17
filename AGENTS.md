@@ -32,14 +32,18 @@ How to run:
 Smoke tests:
 - `./setup/smoke_test.sh`
 - `./setup/smoke_routes.sh`
+- `./setup/smoke_njoyn.sh` (optional network-dependent NJOYN smoke)
+- `./setup/check_all.sh` (single local validation entrypoint)
 
 ## Current implementation status
 Phase 3 is implemented in this repo:
-- RSS and SmartRecruiters connectors
+- RSS, SmartRecruiters, and NJOYN_XWEB connectors
 - synchronous source ingestion from `/sources`
 - jobs list/detail UI with FTS search
 - source delete support
 - setup/runtime scripts simplified and dependency-focused
+- Phase 4.1 baseline: source auto-discovery from human URL (SmartRecruiters + NJOYN_XWEB + RSS)
+  - includes known-source fallback mapping for `forms.uhn.ca/UHNCareers` -> SmartRecruiters API config
 
 ### Route summary (current)
 - `GET /`
@@ -51,18 +55,31 @@ Phase 3 is implemented in this repo:
 - `POST /sources/{id}/toggle`
 - `POST /sources/{id}/delete`
 - `POST /sources/{id}/run`
+- `POST /sources/discover`
+- `POST /sources/discover-save`
 - `GET /jobs`
 - `GET /jobs/{id}`
 
 ### Validation
 - `./setup/smoke_test.sh` passes
 - `./setup/smoke_routes.sh` passes
+- `python tests/test_njoyn_xweb.py` passes (discovery + connector unit coverage)
 - Manual checks:
   - Add a source in `/sources`
   - Click `Run now`
   - Jobs appear in `/jobs`
   - `/jobs?q=informatic*` returns FTS matches
   - `/jobs/{id}` shows description text, URL fallback, or rendered HTML when available
+  - `/sources` auto-detect works for known human URLs (SmartRecruiters/NJOYN_XWEB/RSS), including UHN mapping
+
+### NJOYN operational caveat (important)
+- Some Njoyn hosts are protected by Radware Bot Manager / hCaptcha.
+- Browser access can succeed while `requests`/`curl` are challenged or redirected.
+- Connector behavior now fails fast with explicit source error when blocked, including:
+  - `Blocked by Radware Bot Manager (validate.perfdrive.com redirect)`
+  - `NJOYN source resolved to unexpected destination content`
+- Use `python tests/debug_njoyn_live.py --url "<njoyn url>"` to inspect live fetch/parse behavior.
+- If blocked, ingestion from plain `requests` cannot proceed from that IP/network without allowlisting or alternate upstream feed/API.
 
 ### Ongoing guidance
 - Keep code modular:
